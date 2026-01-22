@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#667eea">
+    <title>ODA Market - Votre Marketplace Moderne</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="logo.png">
+    <style>
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5568d3;
+            --secondary: #764ba2;
+            --accent: #FF6B00;
+            --dark: #1A1A1A;
+            --light: #FFFFFF;
+            --gray: #6B7280;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background: #0a0a0a;
+            color: var(--light);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 1200px;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-container {
+            margin-bottom: 40px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            padding: 10px;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, rgba(255, 255, 255, 0.8));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-15px); }
+        }
+
+        /* FEATURES SLIDER */
+        .features-section {
+            padding: 100px 20px;
+            background: linear-gradient(180deg, #0a0a0a 0%, #1a1a2e 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .slider-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 30px;
+        }
+
+        .slider {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            touch-action: pan-x;
+            user-select: none;
+        }
+
+        .slide {
+            min-width: 100%;
+            padding: 80px 60px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-direction: row;
+        }
+
+        .slide:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .slide-content {
+            flex: 1;
+        }
+
+        .slide-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .slide h3 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .slide p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 30px;
+        }
+
+        .slide-visual {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .visual-box {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: white;
+            width: 40px;
+            border-radius: 6px;
+        }
+
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .slider-nav:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .slider-nav.prev {
+            left: 20px;
+        }
+
+        .slider-nav.next {
+            right: 20px;
+        }
+
+        /* STATS SECTION */
+        .stats-section {
+            padding: 100px 20px;
+            background: #0a0a0a;
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* CTA SECTION */
+        .cta-section {
+            padding: 120px 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: -200px;
+            right: -200px;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-content h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 30px;
+        }
+
+        .cta-content p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 60px 20px;
+            background: #0a0a0a;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .tagline {
+                font-size: 1.1rem;
+            }
+
+            .logo {
+                width: 100px;
+                height: 100px;
+                padding: 8px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .slide {
+                flex-direction: column !important;
+                padding: 40px 30px;
+            }
+
+            .slide h3 {
+                font-size: 1.8rem;
+            }
+
+            .slide p {
+                font-size: 1rem;
+            }
+
+            .visual-box {
+                width: 250px;
+                height: 250px;
+                font-size: 5rem;
+            }
+
+            .slider-nav {
+                width: 50px;
+                height: 50px;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            .cta-content h2 {
+                font-size: 2rem;
+            }
+
+            .cta-content p {
+                font-size: 1.1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="logo-container">
+                <div class="logo">
+                    <img src="oda.png" alt="ODA Market Logo">
+                </div>
+                <h1>ODA Market</h1>
+            </div>
+            <p class="tagline">Votre marketplace moderne pour acheter et vendre en toute simplicité</p>
+            <div class="cta-buttons">
+                <a href="oda-achats.html" class="btn btn-primary">
+                    🚀 Explorer les produits
+                </a>
+                <a href="boutique.html" class="btn btn-secondary">
+                    🏪 Voir les boutiques
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <path d="M12 5v14m0 0l-7-7m7 7l7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- FEATURES SLIDER -->
+    <section class="features-section">
+        <h2 class="section-title">Pourquoi choisir ODA Market ?</h2>
+        
+        <div class="slider-container">
+            <button class="slider-nav prev" onclick="prevSlide()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </button>
+            
+            <div class="slider" id="slider">
+                <div class="slide">
+                    <div class="slide-content">
+                        <div class="slide-icon">💎</div>
+                        <h3>Des produits de qualité</h3>
+                        <p>Découvrez des milliers de produits sélectionnés avec soin par nos boutiques partenaires. Qualité garantie et prix compétitifs pour tous vos besoins.</p>
+                    </div>
+                    <div class="slide-visual">
+                        <div class="visual-box">🎁</div>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <div class="slide-content">
+                        <div class="slide-icon">⚡</div>
+                        <h3>Achat rapide et sécurisé</h3>
+                        <p>Profitez d'une expérience d'achat fluide avec plusieurs options de paiement sécurisées. Commandez en quelques clics et suivez votre livraison en temps réel.</p>
+                    </div>
+                    <div class="slide-visual">
+                        <div class="visual-box">🔒</div>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <div class="slide-content">
+                        <div class="slide-icon">🤝</div>
+                        <h3>Service client exceptionnel</h3>
+                        <p>Notre équipe est disponible 24/7 pour répondre à toutes vos questions. Support multicanal via WhatsApp, email et chat en direct.</p>
+                    </div>
+                    <div class="slide-visual">
+                        <div class="visual-box">💬</div>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <div class="slide-content">
+                        <div class="slide-icon">🌟</div>
+                        <h3>Expérience personnalisée</h3>
+                        <p>Système de favoris, recommandations intelligentes et notifications pour ne jamais manquer les meilleures offres. Votre shopping, à votre façon.</p>
+                    </div>
+                    <div class="slide-visual">
+                        <div class="visual-box">❤️</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="slider-nav next" onclick="nextSlide()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="slider-dots" id="dots"></div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="stats-section">
+        <h2 class="section-title">ODA Market en chiffres</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">🏪</div>
+                <div class="stat-number" data-target="150">0</div>
+                <div class="stat-label">Boutiques partenaires</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <div class="stat-number" data-target="10000">0</div>
+                <div class="stat-label">Produits disponibles</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">😊</div>
+                <div class="stat-number" data-target="5000">0</div>
+                <div class="stat-label">Clients satisfaits</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-number">4.8</div>
+                <div class="stat-label">Note moyenne</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Prêt à commencer ?</h2>
+            <p>Rejoignez des milliers d'utilisateurs qui font confiance à ODA Market pour leurs achats en ligne</p>
+            <div class="cta-buttons">
+                <a href="oda-achats.html" class="btn btn-primary">
+                    🎉 Commencer maintenant
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">🛍️ ODA Market</div>
+        <div class="footer-links">
+            <a href="oda-achats.html">Produits</a>
+            <a href="boutique.html">Boutiques</a>
+            <a href="favorie.html">Favoris</a>
+            <a href="#">À propos</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="copyright">
+            © 2026 ODA Market. Tous droits réservés.
+        </div>
+    </footer>
+
+    <script>
+        // ==================== VÉRIFICATION PREMIÈRE VISITE ====================
+        const FIRST_VISIT_KEY = 'oda_first_visit';
+        
+        function checkFirstVisit() {
+            const hasVisited = localStorage.getItem(FIRST_VISIT_KEY);
+            
+            if (hasVisited) {
+                // Déjà visité, rediriger immédiatement vers oda-achats.html
+                console.log('✅ Utilisateur déjà venu, redirection...');
+                window.location.href = 'oda-achats.html';
+                return false;
+            } else {
+                // Première visite, marquer comme visité
+                console.log('🎉 Première visite détectée');
+                localStorage.setItem(FIRST_VISIT_KEY, 'true');
+                return true;
+            }
+        }
+
+        // Vérifier dès le chargement
+        const isFirstVisit = checkFirstVisit();
+
+        // Si ce n'est pas la première visite, on arrête tout
+        if (!isFirstVisit) {
+            document.body.style.display = 'none'; // Masquer le contenu pendant la redirection
+        }
+
+        // ==================== SLIDER HORIZONTAL ====================
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const dotsContainer = document.getElementById('dots');
+        let autoSlideInterval;
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        // Create dots
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'dot';
+            if (i === 0) dot.classList.add('active');
+            dot.onclick = () => goToSlide(i);
+            dotsContainer.appendChild(dot);
+        }
+
+        function updateSlider() {
+            const slider = document.getElementById('slider');
+            currentTranslate = currentSlide * -slider.offsetWidth;
+            prevTranslate = currentTranslate;
+            slider.style.transform = `translateX(${currentTranslate}px)`;
+            
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlider();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSlider();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+            resetAutoSlide();
+        }
+
+        function resetAutoSlide() {
+            clearInterval(autoSlideInterval);
+            autoSlideInterval = setInterval(nextSlide, 5000);
+        }
+
+        // ==================== TOUCH SWIPE POUR MOBILE ====================
+        const sliderContainer = document.querySelector('.slider-container');
+        let isDragging = false;
+        let startPos = 0;
+        let currentTranslate = 0;
+        let prevTranslate = 0;
+        let animationID = 0;
+        const slider = document.getElementById('slider');
+
+        // Touch events
+        sliderContainer.addEventListener('touchstart', touchStart, { passive: true });
+        sliderContainer.addEventListener('touchmove', touchMove, { passive: false });
+        sliderContainer.addEventListener('touchend', touchEnd, { passive: true });
+
+        // Mouse events (pour desktop)
+        sliderContainer.addEventListener('mousedown', touchStart);
+        sliderContainer.addEventListener('mousemove', touchMove);
+        sliderContainer.addEventListener('mouseup', touchEnd);
+        sliderContainer.addEventListener('mouseleave', touchEnd);
+
+        function touchStart(e) {
+            isDragging = true;
+            startPos = getPositionX(e);
+            animationID = requestAnimationFrame(animation);
+            slider.style.transition = 'none';
+            clearInterval(autoSlideInterval);
+        }
+
+        function touchMove(e) {
+            if (!isDragging) return;
+            
+            e.preventDefault();
+            const currentPosition = getPositionX(e);
+            const diff = currentPosition - startPos;
+            currentTranslate = prevTranslate + diff;
+            
+            // Limiter le défilement aux bornes
+            const maxTranslate = 0;
+            const minTranslate = -(totalSlides - 1) * slider.offsetWidth;
+            currentTranslate = Math.max(Math.min(currentTranslate, maxTranslate), minTranslate);
+        }
+
+        function touchEnd() {
+            isDragging = false;
+            cancelAnimationFrame(animationID);
+            
+            const movedBy = currentTranslate - prevTranslate;
+            const threshold = slider.offsetWidth * 0.2; // 20% de la largeur
+            
+            // Déterminer la direction et changer de slide si nécessaire
+            if (movedBy < -threshold && currentSlide < totalSlides - 1) {
+                currentSlide += 1;
+            } else if (movedBy > threshold && currentSlide > 0) {
+                currentSlide -= 1;
+            }
+            
+            setPositionByIndex();
+            slider.style.transition = 'transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+            
+            // Redémarrer l'auto-slide
+            autoSlideInterval = setInterval(nextSlide, 5000);
+        }
+
+        function getPositionX(e) {
+            return e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+        }
+
+        function animation() {
+            if (isDragging) {
+                slider.style.transform = `translateX(${currentTranslate}px)`;
+                requestAnimationFrame(animation);
+            }
+        }
+
+        function setPositionByIndex() {
+            currentTranslate = currentSlide * -slider.offsetWidth;
+            prevTranslate = currentTranslate;
+            slider.style.transform = `translateX(${currentTranslate}px)`;
+            
+            // Mettre à jour les dots
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        // ==================== KEYBOARD NAVIGATION ====================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                prevSlide();
+                resetAutoSlide();
+            } else if (e.key === 'ArrowRight') {
+                nextSlide();
+                resetAutoSlide();
+            }
+        });
+
+        // ==================== RESPONSIVE - RECALCUL AU RESIZE ====================
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                setPositionByIndex();
+            }, 250);
+        });
+
+        // Démarrer l'auto-slide
+        autoSlideInterval = setInterval(nextSlide, 5000);
+
+        // ANIMATE NUMBERS
+        function animateNumbers() {
+            const stats = document.querySelectorAll('.stat-number[data-target]');
+            
+            stats.forEach(stat => {
+                const target = parseInt(stat.getAttribute('data-target'));
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        stat.textContent = target.toLocaleString();
+                        clearInterval(timer);
+                    } else {
+                        stat.textContent = Math.floor(current).toLocaleString();
+                    }
+                }, 16);
+            });
+        }
+
+        // Trigger animation when stats section is visible
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateNumbers();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        observer.observe(document.querySelector('.stats-section'));
+
+        // SMOOTH SCROLL
+        document.querySelector('.scroll-indicator').addEventListener('click', () => {
+            document.querySelector('.features-section').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        });
+
+        // ==================== DEBUG - RÉINITIALISER LA PREMIÈRE VISITE ====================
+        // Pour tester, décommentez cette ligne dans la console : resetFirstVisit()
+        window.resetFirstVisit = function() {
+            localStorage.removeItem(FIRST_VISIT_KEY);
+            console.log('🔄 Première visite réinitialisée. Rechargez la page.');
+        };
+
+        console.log('💡 Pour tester à nouveau la page d\'accueil, tapez dans la console : resetFirstVisit()');
+    </script>
+</body>
+</html>
